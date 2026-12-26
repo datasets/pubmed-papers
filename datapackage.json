@@ -218,7 +218,7 @@
     {
       "name": "all-papers",
       "title": "PubMed lists 1.9 million papers from 2025, about twice as many as from 2010",
-      "description": "Papers in PubMed by year of publication (black), and the part in MEDLINE, its core of chosen journals indexed by subject (grey). The total jumped 16% in 2020, the first year of COVID-19. MEDLINE has stayed between 1.0 and 1.3 million a year since 2014, though its count for 2025, 1.1 million so far, is still being filled in.",
+      "description": "Papers in PubMed by year of publication (black), and the part in MEDLINE, its core of chosen journals indexed by subject (grey). The total jumped 16% in 2020, the first year of COVID-19. MEDLINE has stayed between 1.0 and 1.3 million a year since 2014, though its count for 2025, 1.1 million in December 2026, was still being filled in.",
       "resourceName": "papers-by-year",
       "specType": "plot",
       "spec": {
@@ -360,15 +360,15 @@
     },
     {
       "name": "topics-latest",
-      "title": "Cancer is the biggest of the ten topics: about one PubMed paper in seven in 2025",
-      "description": "Share of the PubMed papers from 2025 that deal with each topic. Cancer had 271,000 papers and artificial intelligence, second, 97,000. A paper can count under several topics. The counts rest on the library's subject headings and on words in the title, abstract or keywords, so they are a guide, not a census.",
+      "title": "Cancer is the biggest of the ten topics: about one PubMed paper in seven",
+      "description": "Share of the PubMed papers from the latest full year that deal with each topic. In 2025 cancer had 271,000 papers and artificial intelligence, second, 97,000. A paper can count under several topics. The counts rest on the library's subject headings and on words in the title, abstract or keywords, so they are a guide, not a census.",
       "resourceName": "topics-latest-year",
       "specType": "plot",
       "spec": {
         "height": 320,
         "marginLeft": 145,
         "x": {
-          "label": "Share of 2025 PubMed papers (%)",
+          "label": "Share of the latest full year's PubMed papers (%)",
           "tickFormat": "d",
           "domain": [
             0,
