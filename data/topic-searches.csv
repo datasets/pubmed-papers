@@ -1,0 +1,11 @@
+topic,topic_name,pubmed_search
+alzheimers,Alzheimer's disease,"""Alzheimer Disease""[mh] OR alzheimer*[tiab]"
+artificial-intelligence,Artificial intelligence,"""Artificial Intelligence""[mh:noexp] OR ""Machine Learning""[mh] OR ""artificial intelligence""[tiab] OR ""machine learning""[tiab] OR ""deep learning""[tiab] OR ""large language model""[tiab] OR ""large language models""[tiab] OR chatgpt[tiab]"
+cancer,Cancer,"""Neoplasms""[mh] OR cancer*[tiab] OR neoplasm*[tiab] OR carcinoma*[tiab] OR leukemia*[tiab] OR leukaemia*[tiab] OR lymphoma*[tiab] OR melanoma*[tiab] OR sarcoma*[tiab] OR glioma*[tiab] OR glioblastoma*[tiab] OR myeloma*[tiab]"
+climate-change,Climate change,"""Climate Change""[mh] OR ""climate change""[tiab] OR ""global warming""[tiab]"
+covid-19,COVID-19,"""COVID-19""[mh] OR ""SARS-CoV-2""[mh] OR ""covid-19""[tiab] OR ""sars-cov-2""[tiab] OR ""2019-ncov""[tiab]"
+diabetes,Diabetes,"""Diabetes Mellitus""[mh] OR diabet*[tiab]"
+heart-disease,Heart disease,"""Heart Diseases""[mh] OR ""heart disease""[tiab] OR ""heart diseases""[tiab] OR ""heart failure""[tiab] OR ""myocardial infarction""[tiab] OR ""coronary artery disease""[tiab] OR ""acute coronary syndrome""[tiab] OR ""atrial fibrillation""[tiab] OR arrhythmia*[tiab] OR cardiomyopath*[tiab] OR ""cardiac arrest""[tiab]"
+hiv-aids,HIV and AIDS,"""HIV""[mh] OR ""HIV Infections""[mh] OR hiv[tiab] OR ""acquired immunodeficiency syndrome""[tiab] OR ""acquired immune deficiency syndrome""[tiab]"
+obesity,Obesity,"""Obesity""[mh] OR obes*[tiab]"
+vaccines,Vaccines,"""Vaccines""[mh] OR ""Vaccination""[mh] OR vaccine*[tiab] OR vaccinat*[tiab]"

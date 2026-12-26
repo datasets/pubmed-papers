@@ -1,0 +1,403 @@
+{
+  "name": "pubmed-papers",
+  "title": "PubMed Papers by Year and Topic",
+  "description": "PubMed lists 1.9 million papers from 2025, a record, and about one in 20 deals with artificial intelligence, up from one in 90 in 2019. Papers in the US National Library of Medicine's database by year of publication since 1950: the total, and ten topics such as cancer and COVID-19.",
+  "status": "monitored",
+  "keywords": [
+    "PubMed",
+    "number of scientific papers per year",
+    "medical research papers",
+    "biomedical publications by year",
+    "cancer research papers",
+    "Alzheimer's research",
+    "COVID-19 papers",
+    "artificial intelligence in medicine",
+    "MEDLINE",
+    "research trends"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US government work, public domain",
+      "path": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PubMed, US National Library of Medicine",
+      "path": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "title": "E-utilities, the library's data service for programs (counts retrieved from here)",
+      "path": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=2025[dp]&retmax=0"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 70,
+    "gate": {
+      "resources": {
+        "data/papers-by-year.csv": {
+          "minRows": 76,
+          "key": [
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/topics-by-year.csv": {
+          "minRows": 760,
+          "key": [
+            "year",
+            "topic"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/topics-latest-year.csv": {
+          "minRows": 10,
+          "key": [
+            "topic"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/topic-searches.csv": {
+          "minRows": 10,
+          "key": [
+            "topic"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "papers-by-year",
+      "path": "data/papers-by-year.csv",
+      "title": "All papers by year of publication",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of publication, in print or online"
+          },
+          {
+            "name": "papers",
+            "type": "integer",
+            "description": "Papers PubMed lists for the year. A paper that came out online in one year and in print in the next is in both"
+          },
+          {
+            "name": "papers_counted_once",
+            "type": "integer",
+            "description": "Papers whose earliest date from 1950 on is in this year. Each paper is in one year only, so this column can be added up"
+          },
+          {
+            "name": "papers_in_medline",
+            "type": "integer",
+            "description": "The part of `papers` that is fully indexed in MEDLINE, the core of PubMed. Recent years still rise as papers are indexed"
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "topics-by-year",
+      "path": "data/topics-by-year.csv",
+      "title": "Papers on ten topics by year",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of publication, in print or online"
+          },
+          {
+            "name": "topic",
+            "type": "string",
+            "description": "Short name of the topic; topic-searches has the full name and the search used"
+          },
+          {
+            "name": "papers",
+            "type": "integer",
+            "description": "Papers PubMed lists for the year that match the topic's search. A paper can match several topics"
+          },
+          {
+            "name": "share_of_all_percent",
+            "type": "number",
+            "description": "The topic's papers as a percentage of all papers in PubMed for the year"
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "topics-latest-year",
+      "path": "data/topics-latest-year.csv",
+      "title": "The ten topics in the latest year",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "topic",
+            "type": "string",
+            "description": "Short name of the topic"
+          },
+          {
+            "name": "topic_name",
+            "type": "string",
+            "description": "Name of the topic"
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Latest full year in the data"
+          },
+          {
+            "name": "papers",
+            "type": "integer",
+            "description": "Papers on the topic in that year"
+          },
+          {
+            "name": "share_of_all_percent",
+            "type": "number",
+            "description": "Percentage of all papers in that year, to one decimal place"
+          },
+          {
+            "name": "share_ten_years_before_percent",
+            "type": "number",
+            "description": "The same percentage ten years before. Small falls may only mean that more papers now lack subject headings; see Caveats"
+          }
+        ],
+        "primaryKey": [
+          "topic"
+        ]
+      }
+    },
+    {
+      "name": "topic-searches",
+      "path": "data/topic-searches.csv",
+      "title": "The PubMed search behind each topic",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "topic",
+            "type": "string",
+            "description": "Short name of the topic"
+          },
+          {
+            "name": "topic_name",
+            "type": "string",
+            "description": "Name of the topic"
+          },
+          {
+            "name": "pubmed_search",
+            "type": "string",
+            "description": "The search, ready to paste into PubMed. [mh] is a subject heading given by the library, [tiab] a word in the title, abstract or author's keywords, * any ending"
+          }
+        ],
+        "primaryKey": [
+          "topic"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "all-papers",
+      "title": "PubMed lists a record 1.9 million papers from 2025, about twice as many as from 2010",
+      "description": "Papers in PubMed by year of publication (black), and the part in MEDLINE, its core of chosen journals indexed by subject (grey). The total jumped 16% in 2020, the first year of COVID-19. MEDLINE has stayed between 1.0 and 1.3 million a year since 2014, though its count for 2025, 1.1 million so far, is still being filled in.",
+      "resourceName": "papers-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Papers a year",
+          "tickFormat": "~s"
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "papers",
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "papers_in_medline",
+            "stroke": "#8b929d"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "papers",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dx": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2019,
+                "value": 1700000,
+                "label": "All of PubMed, 2025: 1.9 million"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 650000,
+                "label": "MEDLINE"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ai-and-covid",
+      "title": "Artificial intelligence passed COVID-19 in 2024 and reached about one PubMed paper in 20 in 2025",
+      "description": "Share of each year's PubMed papers that deal with artificial intelligence (black) or COVID-19 (grey). Artificial intelligence went from about 16,000 papers in 2019 to 97,000 in 2025, a sixfold rise. COVID-19 peaked at 139,000 in 2021, one paper in 13, and had fallen to 41,000 by 2025.",
+      "resourceName": "topics-by-year",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "filter": [
+          {
+            "field": "year",
+            "gte": 2010
+          }
+        ],
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "Share of the year's PubMed papers (%)",
+          "tickFormat": "d"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "share_of_all_percent",
+            "stroke": "#8b929d",
+            "filter": {
+              "field": "topic",
+              "eq": "covid-19"
+            }
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "share_of_all_percent",
+            "stroke": "#111827",
+            "filter": {
+              "field": "topic",
+              "eq": "artificial-intelligence"
+            }
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dx": -12,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2020,
+                "value": 7,
+                "label": "COVID-19, 2021: 7.8%"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2018,
+                "value": 1.4,
+                "label": "Artificial intelligence"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "topics-latest",
+      "title": "Cancer is the biggest of the ten topics: about one PubMed paper in seven in 2025",
+      "description": "Share of the PubMed papers from 2025 that deal with each topic. Cancer had 271,000 papers and artificial intelligence, second, 97,000. A paper can count under several topics. The counts rest on the library's subject headings and on words in the title, abstract or keywords, so they are a guide, not a census.",
+      "resourceName": "topics-latest-year",
+      "specType": "plot",
+      "spec": {
+        "height": 320,
+        "marginLeft": 145,
+        "x": {
+          "label": "Share of 2025 PubMed papers (%)",
+          "tickFormat": "d",
+          "domain": [
+            0,
+            18
+          ]
+        },
+        "y": {
+          "label": null,
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "share_of_all_percent",
+            "y": "topic_name",
+            "fill": "#111827",
+            "sort": "share_of_all_percent"
+          },
+          {
+            "type": "text",
+            "x": "share_of_all_percent",
+            "y": "topic_name",
+            "text": "share_of_all_percent",
+            "dx": 6,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}

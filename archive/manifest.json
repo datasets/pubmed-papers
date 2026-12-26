@@ -1,0 +1,11 @@
+{
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+  "database": "pubmed",
+  "database_records": 41641623,
+  "database_updated": "2026/12/26",
+  "retrieved": "2026-12-26",
+  "requests": 988,
+  "file": "answers.jsonl",
+  "bytes": 473274,
+  "sha256": "feab49d22b3d556e7f748550bd77a61655c5f83c65aea82a94fe01dc3232e1e3"
+}
