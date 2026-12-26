@@ -89,16 +89,9 @@ async function fetchAll() {
   const retrieved = new Date().toISOString().slice(0, 10);
   const before = await databaseSize();
   const qs = questions(lastYear(retrieved));
-  // Asked already today, of the same database: keep those answers.
-  const known = new Map();
-  try {
-    const m = JSON.parse(await readFile("archive/manifest.json", "utf8"));
-    if (m.retrieved === retrieved && m.database_records === before.records)
-      for (const l of (await readFile("archive/answers.jsonl", "utf8")).trim().split("\n")) known.set(JSON.parse(l).term, JSON.parse(l).answer);
-  } catch {}
   const lines = [];
   for (const [i, q] of qs.entries()) {
-    lines.push(JSON.stringify({ ...q, answer: known.get(q.term) ?? (await search(q.term)).esearchresult }));
+    lines.push(JSON.stringify({ ...q, answer: (await search(q.term)).esearchresult }));
     if ((i + 1) % 100 === 0) console.log(`${i + 1} of ${qs.length} searches`);
   }
   if ((await databaseSize()).records !== before.records) fail("PubMed was updated during the run, so the counts don't belong together: run it again");
