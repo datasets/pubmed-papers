@@ -26,6 +26,7 @@ The topics are Alzheimer's disease, artificial intelligence, cancer, climate cha
 - **Recent years miss more papers on a topic than older ones.** Only papers in MEDLINE have subject headings. They were 82% of PubMed in 2015 and 58% in 2025; the rest are found only if they use one of the words we search for. So a small fall in a topic's share, as for cancer since 2015, may not be real. A paper that says only "tumour" is missed: we left the word out because of "tumor necrosis factor", a protein in many papers that are not about cancer.
 - **Topics overlap.** A paper on obesity and diabetes counts under both, and one that mentions a topic in passing counts too. Artificial intelligence means that term, machine learning, deep learning, large language models and ChatGPT. It leaves out robotics, and papers that say only "neural network" or "AI". Its count jumps in 2004 because many more papers were given the subject heading.
 - **Early years are thinner.** [Most papers from before 1975 have no abstract](https://pubmed.ncbi.nlm.nih.gov/help/) in PubMed, so topic words are mostly looked for in titles. Records for 1950 to 1965 come from [printed indexes](https://www.nlm.nih.gov/databases/databases_oldmedline.html) added later, and leave out one of the indexes of the time.
+- **2026 is left out because it isn't finished.** By 26 December 2026 PubMed already listed about 1.9 million papers from it, slightly more than from 2025.
 - **PubMed is not all of science.** It covers medicine, health and related life sciences. "Papers" here means every record, so letters, editorials, news items, corrections, preprints and some book chapters are included.
 - **Recent years still rise.** Late records keep arriving: 1.6% of those for 2024 were added after 1 March 2025. MEDLINE indexing also takes time, so its latest year is low: 161,000 papers from 2025 were still waiting in December 2026.
 - **A few dates are wrong for the topic.** 75 records dated before 2019 match COVID-19. The ones we looked at are mostly chapters and reports filed under the year their series began. They are kept as PubMed has them.
@@ -38,4 +39,4 @@ Credit: Courtesy of the U.S. National Library of Medicine. The library does not 
 
 ## Upkeep
 
-Updated monthly by a scheduled job, which asks PubMed for every count again, because old years change too. A new year is added each March, when nearly all its papers are in.
+Updated quarterly by a scheduled job, which asks PubMed for every count again, because old years change too. A new year is added each March, when nearly all its papers are in.

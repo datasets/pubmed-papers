@@ -62,10 +62,10 @@ async function ask(url) {
     await sleep(3000 * 2 ** (attempt - 1));
   }
 }
-const search = (term) => ask(`${API}/esearch.fcgi?db=pubmed&retmode=json&retmax=0&term=${encodeURIComponent(term)}`);
+const search = (term) => ask(`${API}/esearch.fcgi?db=pubmed&tool=datahub&retmode=json&retmax=0&term=${encodeURIComponent(term)}`);
 // PubMed runs on several servers, each with its own build time; the number of records is what they share.
 async function databaseSize() {
-  const info = [(await ask(`${API}/einfo.fcgi?db=pubmed&retmode=json`)).einforesult.dbinfo].flat()[0];
+  const info = [(await ask(`${API}/einfo.fcgi?db=pubmed&tool=datahub&retmode=json`)).einforesult.dbinfo].flat()[0];
   return /^\d+$/.test(info?.count ?? "") ? { records: Number(info.count), day: info.lastupdate.slice(0, 10) } : fail("PubMed did not say how many records it holds");
 }
 
@@ -144,6 +144,9 @@ async function build() {
     for (const [topic] of TOPICS) {
       const n = count(topic, y);
       if (n > papers * 0.3) fail(`${topic} ${y}: ${n} of ${papers} papers is not believable`);
+      // A sizeable topic does not halve in a year; a 0 here is a broken answer.
+      const prior = y > FIRST_YEAR ? count(topic, y - 1) : 0;
+      if (prior >= 50 && n < prior * 0.5) fail(`${topic} ${y}: ${n} papers after ${prior} the year before`);
       byTopic.push([y, topic, n, ((n / papers) * 100).toFixed(3)]);
     }
   }

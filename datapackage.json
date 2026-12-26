@@ -1,7 +1,7 @@
 {
   "name": "pubmed-papers",
   "title": "PubMed Papers by Year and Topic",
-  "description": "PubMed lists 1.9 million papers from 2025, a record, and about one in 20 deals with artificial intelligence, up from one in 90 in 2019. Papers in the US National Library of Medicine's database by year of publication since 1950: the total, and ten topics such as cancer and COVID-19.",
+  "description": "PubMed lists 1.9 million papers from 2025, twice as many as from 2010, and about one in 20 deals with artificial intelligence, up from one in 90 in 2019. Papers in the US National Library of Medicine's database by year of publication since 1950: the total, and ten topics such as cancer and COVID-19.",
   "status": "monitored",
   "keywords": [
     "PubMed",
@@ -34,9 +34,9 @@
   ],
   "upkeep": {
     "mode": "living",
-    "refresh": "monthly",
+    "refresh": "quarterly",
     "workflow": ".github/workflows/update.yml",
-    "maxLagDays": 70,
+    "maxLagDays": 140,
     "gate": {
       "resources": {
         "data/papers-by-year.csv": {
@@ -217,7 +217,7 @@
   "views": [
     {
       "name": "all-papers",
-      "title": "PubMed lists a record 1.9 million papers from 2025, about twice as many as from 2010",
+      "title": "PubMed lists 1.9 million papers from 2025, about twice as many as from 2010",
       "description": "Papers in PubMed by year of publication (black), and the part in MEDLINE, its core of chosen journals indexed by subject (grey). The total jumped 16% in 2020, the first year of COVID-19. MEDLINE has stayed between 1.0 and 1.3 million a year since 2014, though its count for 2025, 1.1 million so far, is still being filled in.",
       "resourceName": "papers-by-year",
       "specType": "plot",
@@ -257,12 +257,11 @@
             "x": "year",
             "y": "value",
             "text": "label",
-            "dx": -10,
             "textAnchor": "end",
             "staticData": [
               {
-                "year": 2019,
-                "value": 1700000,
+                "year": 2025,
+                "value": 2010000,
                 "label": "All of PubMed, 2025: 1.9 million"
               }
             ]
